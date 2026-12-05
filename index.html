@@ -1,218 +1,105 @@
 <!DOCTYPE html>
-<html lang="tr" class="dark">
+<html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KolicHub | Sayı Düellosu</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        darkbg: '#0b0e14',
-                        cardbg: '#131823',
-                        accent: '#8b5cf6',
-                        accenthover: '#7c3aed'
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #0b0e14;
-            color: #ffffff;
-            user-select: none;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Şans Çarkı</title>
+<style>
+:root{--bg:#090b13;--panel:#141827;--purple:#8b5cf6;--pink:#ec4899;--text:#f7f7fb}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0%,#25204a 0,#101323 42%,var(--bg) 78%);color:var(--text);font-family:Arial,sans-serif;display:flex;justify-content:center;align-items:center;padding:22px}
+.wrap{width:min(100%,900px);text-align:center}
+.tag{display:inline-block;padding:8px 14px;border:1px solid #ffffff25;border-radius:30px;color:#c4b5fd;font-size:12px;letter-spacing:2px}
+h1{font-size:clamp(32px,7vw,54px);margin:16px 0 8px}
+.sub{color:#aab0c5;margin:0 0 26px}
+.game{display:grid;grid-template-columns:minmax(280px,1fr) minmax(240px,.8fr);gap:24px;align-items:center;background:#111625cc;border:1px solid #ffffff18;border-radius:26px;padding:clamp(16px,4vw,30px);box-shadow:0 20px 70px #0008}
+.wheel-area{position:relative;width:min(100%,430px);margin:auto;padding:12px}
+canvas{width:100%;height:auto;display:block;filter:drop-shadow(0 12px 22px #0009)}
+.pointer{position:absolute;z-index:2;top:0;left:50%;transform:translateX(-50%);width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:34px solid #fff;filter:drop-shadow(0 3px 4px #000)}
+.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:linear-gradient(145deg,#f5d0fe,#8b5cf6);border:6px solid #fff;box-shadow:0 4px 16px #0009;display:grid;place-items:center;color:#24113f;font-weight:900}
+.side{background:#0b1020;border:1px solid #ffffff14;border-radius:20px;padding:22px;text-align:left}
+.side h2{margin:0 0 14px;font-size:19px}
+.prizes{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.prize{background:#ffffff0b;border:1px solid #ffffff12;border-radius:12px;padding:11px 10px;font-size:14px;font-weight:700}
+.prize small{display:block;color:#9ca3b8;font-weight:400;margin-top:4px}
+button{width:100%;margin-top:20px;border:0;border-radius:14px;padding:16px;background:linear-gradient(100deg,var(--purple),var(--pink));color:white;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px #8b5cf655}
+button:disabled{opacity:.6;cursor:not-allowed}
+#result{min-height:52px;margin-top:16px;padding:13px;border-radius:12px;background:#ffffff0b;text-align:center;font-weight:700;color:#f5d0fe}
+.note{color:#8991a8;font-size:12px;text-align:center;margin-top:18px}
+@media(max-width:700px){.game{grid-template-columns:1fr}.side{text-align:center}.prizes{text-align:left}.wheel-area{width:min(100%,370px)}}
+</style>
 </head>
-<body class="min-h-screen flex flex-col justify-between items-center p-6 overflow-hidden relative">
-
-    <!-- BİLDİRİM BALONU (/pay için) -->
-    <div id="notification" class="fixed top-6 right-6 bg-purple-600 text-white px-6 py-3 rounded-2xl shadow-2xl font-bold translate-y-[-150%] transition-transform duration-300 z-50 flex items-center gap-3 border border-purple-400/40">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-        <span id="notification-text">Ödül Gönderildi!</span>
+<body>
+<main class="wrap">
+  <div class="tag">LUCKY SPIN</div>
+  <h1>ŞANS ÇARKI</h1>
+  <p class="sub">Çarkı çevir, ödülünü kazan!</p>
+  <section class="game">
+    <div class="wheel-area">
+      <div class="pointer"></div>
+      <canvas id="wheel" width="700" height="700" aria-label="Ödül çarkı"></canvas>
+      <div class="hub">SPIN</div>
     </div>
-
-    <!-- ÜST KISIM: KolicHub Başlık ve /pay Komut Paneli -->
-    <header class="w-full flex flex-col items-center gap-4 py-2">
-        <div class="inline-flex items-center gap-2 px-6 py-2 rounded-2xl bg-cardbg border border-slate-800/80 shadow-xl">
-            <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
-            <h1 class="text-2xl font-extrabold tracking-wider bg-gradient-to-r from-purple-400 via-indigo-300 to-purple-600 bg-clip-text text-transparent">
-                KOLICHUB GAMBLE
-            </h1>
-        </div>
-
-        <!-- /pay [İsim] Paneli (Yukarıda, Ortada) -->
-        <div class="flex items-center gap-2 bg-cardbg border border-slate-800 p-2 rounded-2xl shadow-lg">
-            <input type="text" id="pay-input" placeholder="/pay isim" class="bg-[#0b0e14] border border-slate-800 rounded-xl px-4 py-2 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-purple-500 w-56">
-            <button onclick="executePay()" class="bg-purple-600 hover:bg-purple-500 text-white font-bold px-4 py-2 rounded-xl text-sm transition-all cursor-pointer">
-                Ödül Gönder
-            </button>
-        </div>
-    </header>
-
-    <!-- ORTA KISIM: Sayı Düellosu Alanı -->
-    <main class="flex-1 flex flex-col items-center justify-center max-w-4xl mx-auto w-full gap-8 my-auto">
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-3xl mx-auto">
-            
-            <!-- BİZ TARAFI -->
-            <div id="biz-card" class="bg-cardbg border-2 border-slate-800 rounded-3xl p-8 flex flex-col items-center shadow-2xl relative transition-all duration-300">
-                <div class="absolute -top-4 bg-purple-600 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest text-white shadow-lg">
-                    Biz
-                </div>
-                <div class="mb-4 w-full text-center">
-                    <input type="text" value="Biz" class="text-xl font-bold bg-transparent text-center border-b border-transparent hover:border-slate-600 focus:border-purple-500 focus:outline-none w-full py-1 text-purple-300">
-                </div>
-                <div class="h-32 w-32 bg-[#090b10] border border-slate-800 rounded-2xl flex items-center justify-center shadow-inner my-2 overflow-hidden relative">
-                    <span id="biz-number" class="text-7xl font-black text-white drop-shadow-[0_0_15px_rgba(139,92,246,0.5)]">?</span>
-                </div>
-                <span class="text-xs text-slate-500 mt-2 font-medium">1 - 9 Arası Sayı</span>
-            </div>
-
-            <!-- İZLEYİCİ TARAFI -->
-            <div id="izleyici-card" class="bg-cardbg border-2 border-slate-800 rounded-3xl p-8 flex flex-col items-center shadow-2xl relative transition-all duration-300">
-                <div class="absolute -top-4 bg-indigo-600 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest text-white shadow-lg">
-                    İzleyici
-                </div>
-                <div class="mb-4 w-full text-center">
-                    <input type="text" value="İzleyici" class="text-xl font-bold bg-transparent text-center border-b border-transparent hover:border-slate-600 focus:border-indigo-500 focus:outline-none w-full py-1 text-indigo-300">
-                </div>
-                <div class="h-32 w-32 bg-[#090b10] border border-slate-800 rounded-2xl flex items-center justify-center shadow-inner my-2 overflow-hidden relative">
-                    <span id="izleyici-number" class="text-7xl font-black text-white drop-shadow-[0_0_15px_rgba(99,102,241,0.5)]">?</span>
-                </div>
-                <span class="text-xs text-slate-500 mt-2 font-medium">1 - 9 Arası Sayı</span>
-            </div>
-
-        </div>
-
-        <!-- DURUM MESAJI VE TETİKLEYİCİ -->
-        <div class="flex flex-col items-center gap-4 w-full">
-            <div id="result-text" class="text-2xl font-extrabold tracking-wide text-slate-400 h-8 flex items-center justify-center">
-                Düello Bekleniyor...
-            </div>
-            <button onclick="startDuel()" id="roll-btn" class="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-extrabold text-lg px-12 py-4 rounded-2xl shadow-lg shadow-purple-500/20 active:scale-95 transition-all cursor-pointer border border-purple-400/35">
-                SAYI ÇEK (SPACE)
-            </button>
-        </div>
-
-    </main>
-
-    <!-- ALT KISIM: Sadece Tie Sayacı -->
-    <footer class="w-full max-w-3xl mx-auto flex items-center justify-center pt-4 border-t border-slate-800/60 text-sm">
-        <div class="flex items-center gap-3 bg-cardbg px-6 py-3 rounded-xl border border-slate-800 shadow-lg">
-            <span class="text-slate-400 font-semibold">Berabere (Tie):</span>
-            <span id="tie-count" class="text-amber-400 font-extrabold text-lg">0</span>
-        </div>
-    </footer>
-
-    <script>
-        let isRolling = false;
-        let tieScore = 0;
-
-        function getRandomNumber() {
-            return Math.floor(Math.random() * 9) + 1;
-        }
-
-        function startDuel() {
-            if (isRolling) return;
-            isRolling = true;
-
-            const bizSpan = document.getElementById('biz-number');
-            const izleyiciSpan = document.getElementById('izleyici-number');
-            const resultText = document.getElementById('result-text');
-            const bizCard = document.getElementById('biz-card');
-            const izleyiciCard = document.getElementById('izleyici-card');
-            const rollBtn = document.getElementById('roll-btn');
-
-            bizCard.className = "bg-cardbg border-2 border-slate-800 rounded-3xl p-8 flex flex-col items-center shadow-2xl relative transition-all duration-300";
-            izleyiciCard.className = "bg-cardbg border-2 border-slate-800 rounded-3xl p-8 flex flex-col items-center shadow-2xl relative transition-all duration-300";
-            resultText.innerText = "Sayılar Çekiliyor...";
-            resultText.className = "text-2xl font-extrabold tracking-wide text-purple-400 animate-pulse h-8 flex items-center justify-center";
-            rollBtn.disabled = true;
-            rollBtn.classList.add('opacity-50', 'cursor-not-allowed');
-
-            let counter = 0;
-            const interval = setInterval(() => {
-                bizSpan.innerText = getRandomNumber();
-                izleyiciSpan.innerText = getRandomNumber();
-                counter++;
-
-                if (counter > 15) {
-                    clearInterval(interval);
-                    
-                    const finalBiz = getRandomNumber();
-                    const finalIzleyici = getRandomNumber();
-
-                    bizSpan.innerText = finalBiz;
-                    izleyiciSpan.innerText = finalIzleyici;
-
-                    if (finalBiz > finalIzleyici) {
-                        resultText.innerText = "BİZ KAZANDIK!";
-                        resultText.className = "text-2xl font-extrabold tracking-wide text-emerald-400 h-8 flex items-center justify-center";
-                        bizCard.classList.add('border-emerald-500', 'shadow-[0_0_30px_rgba(16,185,129,0.2)]');
-                    } else if (finalIzleyici > finalBiz) {
-                        resultText.innerText = "İZLEYİCİ KAZANDI!";
-                        resultText.className = "text-2xl font-extrabold tracking-wide text-indigo-400 h-8 flex items-center justify-center";
-                        izleyiciCard.classList.add('border-indigo-500', 'shadow-[0_0_30px_rgba(99,102,241,0.2)]');
-                    } else {
-                        tieScore++;
-                        document.getElementById('tie-count').innerText = tieScore;
-                        resultText.innerText = "BERABERE (TIE)!";
-                        resultText.className = "text-2xl font-extrabold tracking-wide text-amber-400 h-8 flex items-center justify-center";
-                        bizCard.classList.add('border-amber-500');
-                        izleyiciCard.classList.add('border-amber-500');
-                    }
-
-                    isRolling = false;
-                    rollBtn.disabled = false;
-                    rollBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-                }
-            }, 80);
-        }
-
-        window.addEventListener('keydown', (e) => {
-            if (e.code === 'Space' && document.activeElement.tagName !== 'INPUT') {
-                e.preventDefault();
-                startDuel();
-            }
-        });
-
-        function executePay() {
-            const input = document.getElementById('pay-input');
-            let val = input.value.trim();
-            if (!val) return;
-
-            if (val.startsWith('/pay')) {
-                val = val.replace('/pay', '').trim();
-            }
-
-            if (!val) return;
-
-            showNotification(`Ödül Gönderildi: ${val}`);
-            input.value = '';
-        }
-
-        document.getElementById('pay-input').addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                executePay();
-            }
-        });
-
-        function showNotification(text) {
-            const notif = document.getElementById('notification');
-            const notifText = document.getElementById('notification-text');
-            notifText.innerText = text;
-            notif.style.transform = 'translateY(0)';
-            setTimeout(() => {
-                notif.style.transform = 'translateY(-150%)';
-            }, 3000);
-        }
-    </script>
+    <div class="side">
+      <h2>🎁 Çark Ödülleri</h2>
+      <div class="prizes">
+        <div class="prize">300M<small>Büyük ödül</small></div>
+        <div class="prize">200M<small>Ödül</small></div>
+        <div class="prize">100M<small>Ödül</small></div>
+        <div class="prize">Net Block<small>Nadir eşya · 50M üstünde</small></div>
+        <div class="prize">50M<small>Ödül</small></div>
+        <div class="prize">Gilded Spawner Head<small>25M üstünde</small></div>
+        <div class="prize">25M<small>Ödül</small></div>
+        <div class="prize">10M<small>Ödül</small></div>
+        <div class="prize">Hiçbir Şey<small>Ödül çıkmaz</small></div>
+      </div>
+      <button id="spin">🎡 ÇARKI ÇEVİR</button>
+      <div id="result" role="status">Şansını denemeye hazır mısın?</div>
+    </div>
+  </section>
+  <p class="note">Demo çark · Ödüller rastgele seçilir. Gerçek ödül teslimatı için sunucu/bot bağlantısı gerekir.</p>
+</main>
+<script>
+const prizes = ["300M","200M","100M","Net Block","50M","Gilded Spawner Head","25M","10M","Hiçbir Şey"];
+const colors = ["#f59e0b","#8b5cf6","#06b6d4","#14b8a6","#ec4899","#6366f1","#22c55e","#eab308","#64748b"];
+const canvas=document.getElementById("wheel"),ctx=canvas.getContext("2d");
+const cx=350,cy=350,r=325,arc=Math.PI*2/prizes.length;
+let rotation=0,spinning=false;
+function draw(){
+ ctx.clearRect(0,0,700,700);
+ ctx.save();ctx.translate(cx,cy);ctx.rotate(rotation);
+ prizes.forEach((p,i)=>{
+   const start=-Math.PI/2+i*arc,end=start+arc;
+   ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,r,start,end);ctx.closePath();
+   ctx.fillStyle=colors[i];ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=5;ctx.stroke();
+   ctx.save();ctx.rotate(start+arc/2);ctx.textAlign="right";ctx.fillStyle="#fff";
+   ctx.font=p.length>13?"bold 20px Arial":"bold 27px Arial";
+   ctx.shadowColor="#0008";ctx.shadowBlur=5;
+   ctx.fillText(p, r-28, 9);ctx.restore();
+ });
+ ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.strokeStyle="#f8fafc";ctx.lineWidth=13;ctx.stroke();
+ ctx.restore();
+}
+draw();
+document.getElementById("spin").addEventListener("click",()=>{
+ if(spinning)return;
+ spinning=true;
+ const btn=document.getElementById("spin"),out=document.getElementById("result");
+ btn.disabled=true;out.textContent="Çark dönüyor...";
+ const winner=Math.floor(Math.random()*prizes.length);
+ const current=((rotation%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
+ const target=-((winner+.5)*arc);
+ const extra= Math.PI*2*(5+Math.floor(Math.random()*3));
+ let delta=(target-current)%(Math.PI*2);if(delta<0)delta+=Math.PI*2;
+ const start=rotation,finish=rotation+extra+delta,duration=4800,begin=performance.now();
+ function animate(now){
+   const t=Math.min(1,(now-begin)/duration),ease=1-Math.pow(1-t,4);
+   rotation=start+(finish-start)*ease;draw();
+   if(t<1)requestAnimationFrame(animate);
+   else{rotation=finish;draw();out.textContent="🎉 Kazandığın ödül: "+prizes[winner];btn.disabled=false;spinning=false;}
+ }
+ requestAnimationFrame(animate);
+});
+</script>
 </body>
 </html>
