@@ -3,148 +3,125 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Şans Çarkı</title>
+<title>Çark Denemesi 35M</title>
 <style>
-:root{--bg:#090b13;--panel:#141827;--purple:#8b5cf6;--pink:#ec4899;--text:#f7f7fb}
+:root{color-scheme:dark;--violet:#9b5cff;--pink:#ff4fb8;--bg:#070711}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0%,#34205f 0,#101323 48%,var(--bg) 85%);color:var(--text);font-family:Arial,sans-serif;display:flex;justify-content:center;align-items:center;padding:18px;overflow-x:hidden}
-.wrap{width:min(100%,1500px);text-align:center}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 12px;max-width:1450px}
-.live{color:#ff7bba;font-size:13px;font-weight:900;letter-spacing:2px}
-.controls{display:flex;gap:8px}
-.controls button{width:auto;margin:0;padding:10px 14px;font-size:13px;border:1px solid #ffffff2a;background:#ffffff12;box-shadow:none}
-h1{font-size:clamp(28px,4vw,52px);margin:8px 0 4px}
-.sub{margin-bottom:14px}
-.game{grid-template-columns:minmax(360px,1.25fr) minmax(300px,.75fr);gap:26px;max-width:1450px;margin:auto;min-height: min(70vh,760px)}
-.wheel-area{width:min(100%,min(68vh,650px))}
-.side{align-self:center}
-.result-pop{font-size:clamp(17px,2vw,25px)!important;min-height:64px!important}
-.note{margin-top:10px}
-.tag{display:inline-block;padding:8px 14px;border:1px solid #ffffff25;border-radius:30px;color:#c4b5fd;font-size:12px;letter-spacing:2px}
-h1{font-size:clamp(32px,7vw,54px);margin:16px 0 8px}
-.sub{color:#aab0c5;margin:0 0 26px}
-.game{display:grid;grid-template-columns:minmax(280px,1fr) minmax(240px,.8fr);gap:24px;align-items:center;background:#111625cc;border:1px solid #ffffff18;border-radius:26px;padding:clamp(16px,4vw,30px);box-shadow:0 20px 70px #0008}
-.wheel-area{position:relative;width:min(100%,430px);margin:auto;padding:12px}
-canvas{width:100%;height:auto;display:block;filter:drop-shadow(0 12px 22px #0009)}
-.pointer{position:absolute;z-index:2;top:0;left:50%;transform:translateX(-50%);width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:34px solid #fff;filter:drop-shadow(0 3px 4px #000)}
-.hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:linear-gradient(145deg,#f5d0fe,#8b5cf6);border:6px solid #fff;box-shadow:0 4px 16px #0009;display:grid;place-items:center;color:#24113f;font-weight:900}
-.side{background:#0b1020;border:1px solid #ffffff14;border-radius:20px;padding:22px;text-align:left}
-.side h2{margin:0 0 14px;font-size:19px}
-.prizes{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.prize{background:#ffffff0b;border:1px solid #ffffff12;border-radius:12px;padding:11px 10px;font-size:14px;font-weight:700}
-.prize small{display:block;color:#9ca3b8;font-weight:400;margin-top:4px}
-button{width:100%;margin-top:20px;border:0;border-radius:14px;padding:16px;background:linear-gradient(100deg,var(--purple),var(--pink));color:white;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 8px 24px #8b5cf655}
-button:disabled{opacity:.6;cursor:not-allowed}
-#result{min-height:52px;margin-top:16px;padding:13px;border-radius:12px;background:#ffffff0b;text-align:center;font-weight:700;color:#f5d0fe}
-.note{color:#8991a8;font-size:12px;text-align:center;margin-top:18px}
-@media(max-width:700px){body{padding:10px}.topline{align-items:flex-start}.game{grid-template-columns:1fr;min-height:0}.side{text-align:center}.prizes{text-align:left}.wheel-area{width:min(100%,370px)}.controls button{padding:8px;font-size:11px}}
-@media(min-width:1000px) and (max-height:700px){.wheel-area{width:min(100%,62vh)}.game{min-height:0;padding:14px}.side{padding:16px}.prize{padding:8px}.sub{margin-bottom:8px}}
+html,body{margin:0;min-height:100%;font-family:Inter,Arial,sans-serif;color:#fff}
+body{min-height:100vh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#29134c 0%,#111020 42%,#070711 78%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse at center,#000 15%,transparent 78%)}
+.stage{position:relative;width:min(100vw,1100px);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 18px 22px}
+.eyebrow{font-size:12px;font-weight:900;letter-spacing:5px;color:#d8b8ff;text-transform:uppercase;margin-bottom:10px;text-shadow:0 0 18px #a855f7}
+h1{font-size:clamp(28px,5vw,54px);line-height:1;margin:0;text-align:center;font-weight:1000;letter-spacing:1px;text-shadow:0 3px 30px #a855f799}
+h1 span{color:#e8c9ff}
+.subtitle{font-size:13px;letter-spacing:3px;color:#a9a2bc;margin:12px 0 22px;text-transform:uppercase}
+.wheel-wrap{position:relative;width:min(72vh, min(78vw,650px));aspect-ratio:1;display:grid;place-items:center;filter:drop-shadow(0 22px 45px #000b)}
+.wheel-glow{position:absolute;inset:1%;border-radius:50%;background:conic-gradient(from 20deg,#a855f7,#f472b6,#7c3aed,#22d3ee,#a855f7);filter:blur(24px);opacity:.42}
+canvas{position:relative;width:100%;height:100%;z-index:1}
+.pointer{position:absolute;z-index:4;top:-4px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:22px solid transparent;border-right:22px solid transparent;border-top:48px solid #fff;filter:drop-shadow(0 4px 9px #000) drop-shadow(0 0 12px #e9c7ff)}
+.hub{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:19%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#fff,#e6c9ff 23%,#a855f7 62%,#4c1d95 100%);border:7px solid #fff;box-shadow:0 0 0 5px #6d28d9,0 0 34px #c084fcaa;color:#24103c;font-weight:1000;font-size:clamp(12px,2.1vw,22px);letter-spacing:1px}
+.actions{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.spin{min-width:240px;border:0;border-radius:15px;padding:17px 28px;background:linear-gradient(100deg,#7c3aed,#c026d3,#ec4899);color:#fff;font-size:16px;font-weight:1000;letter-spacing:2px;cursor:pointer;box-shadow:0 8px 30px #a855f766,inset 0 1px #ffffff70;transition:transform .15s,filter .15s}
+.spin:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.spin:disabled{opacity:.6;cursor:wait;transform:none}
+.small-btn{border:1px solid #ffffff25;background:#ffffff0c;color:#e9d5ff;border-radius:12px;padding:13px 15px;font-weight:700;cursor:pointer}
+.result{min-height:30px;margin-top:16px;text-align:center;color:#f3d7ff;font-weight:900;font-size:clamp(15px,2vw,21px);letter-spacing:1px;text-shadow:0 0 18px #c084fc99}
+@media(max-height:650px) and (min-width:700px){.stage{padding:10px}.subtitle{margin:7px 0 10px}.wheel-wrap{width:min(58vh,520px)}.actions{margin-top:8px}.spin{padding:12px 24px}.result{margin-top:8px}}
+@media(max-width:600px){.stage{padding:20px 12px}.wheel-wrap{width:min(86vw,58vh)}.subtitle{font-size:10px;letter-spacing:2px}.pointer{border-left-width:16px;border-right-width:16px;border-top-width:36px}.spin{min-width:200px}}
 </style>
 </head>
 <body>
-<main class="wrap">
-  <div class="topline">
-    <div class="live">● LIVE GIVEAWAY</div>
-    <div class="controls">
-      <button id="soundToggle" type="button">🔊 Ses açık</button>
-      <button id="fullScreen" type="button">⛶ Tam ekran</button>
-    </div>
+<main class="stage">
+  <div class="eyebrow">LIVE SPIN</div>
+  <h1>ÇARK DENEMESİ <span>35M</span></h1>
+  <div class="subtitle">Şansını dene · Ödülünü kazan</div>
+  <div class="wheel-wrap">
+    <div class="wheel-glow"></div>
+    <div class="pointer"></div>
+    <canvas id="wheel" width="900" height="900"></canvas>
+    <div class="hub">35M</div>
   </div>
-  <div class="tag">LUCKY SPIN</div>
-  <h1>ŞANS ÇARKI</h1>
-  <p class="sub">Sıradaki kazanan kim olacak?</p>
-  <section class="game">
-    <div class="wheel-area">
-      <div class="pointer"></div>
-      <canvas id="wheel" width="700" height="700" aria-label="Ödül çarkı"></canvas>
-      <div class="hub">SPIN</div>
-    </div>
-    <div class="side">
-      <h2>🎁 Çark Ödülleri</h2>
-      <div class="prizes">
-        <div class="prize">300M<small>Şans: %1</small></div>
-        <div class="prize">200M<small>Şans: %2</small></div>
-        <div class="prize">100M<small>Şans: %3</small></div>
-        <div class="prize">Net Block<small>Nadir eşya · Şans: %2</small></div>
-        <div class="prize">50M<small>Şans: %5</small></div>
-        <div class="prize">Gilded Spawner Head<small>Şans: %4</small></div>
-        <div class="prize">25M<small>Şans: %7</small></div>
-        <div class="prize">10M<small>Şans: %11</small></div>
-        <div class="prize">Hiçbir Şey<small>Şans: %65</small></div>
-      </div>
-      <button id="spin">🎡 ÇARKI ÇEVİR</button>
-      <div id="result" class="result-pop" role="status">🎁 Şansını denemeye hazır mısın?</div>
-    </div>
-  </section>
-  <p class="note">YAYIN MODU · OBS / TikTok Live Studio için tarayıcı kaynağı olarak ekleyebilirsin.</p>
+  <div class="actions">
+    <button class="spin" id="spin">✦ ÇARKI ÇEVİR ✦</button>
+    <button class="small-btn" id="sound">🔊 Ses</button>
+    <button class="small-btn" id="fullscreen">⛶ Tam ekran</button>
+  </div>
+  <div class="result" id="result" aria-live="polite">HAZIR MISIN?</div>
 </main>
 <script>
-const prizes = ["300M","200M","100M","Net Block","50M","Gilded Spawner Head","25M","10M","Hiçbir Şey"];
-const chances = [1,2,3,2,5,4,7,11,65];
-const colors = ["#f59e0b","#8b5cf6","#06b6d4","#14b8a6","#ec4899","#6366f1","#22c55e","#eab308","#64748b"];
+const prizes=["300M","200M","100M","Net Block","50M","Gilded Spawner Head","25M","10M","Hiçbir Şey"];
+// Şans yüzdeleri ekranda gösterilmez; seçim ağırlıkları bu dizide tutulur.
+const weights=[1,2,3,2,5,4,7,11,65];
+const colors=["#f59e0b","#8b5cf6","#06b6d4","#14b8a6","#ec4899","#6366f1","#22c55e","#eab308","#64748b"];
+const total=weights.reduce((a,b)=>a+b,0);
 const canvas=document.getElementById("wheel"),ctx=canvas.getContext("2d");
-const cx=350,cy=350,r=325,arc=Math.PI*2/prizes.length;
-let rotation=0,spinning=false,soundOn=true,audioCtx=null;
-function tickSound(){
- if(!soundOn)return;
- try{
-   audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-   const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
-   osc.type="sine";osc.frequency.setValueAtTime(720,audioCtx.currentTime);
-   osc.frequency.exponentialRampToValueAtTime(420,audioCtx.currentTime+0.045);
-   gain.gain.setValueAtTime(0.055,audioCtx.currentTime);
-   gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.05);
-   osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+0.05);
- }catch(e){}
-}
-document.getElementById("soundToggle").addEventListener("click",()=>{
- soundOn=!soundOn;document.getElementById("soundToggle").textContent=soundOn?"🔊 Ses açık":"🔇 Ses kapalı";
-});
-document.getElementById("fullScreen").addEventListener("click",async()=>{
- try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch(e){}
-});
-
+const center=450,radius=420;
+let rotation=0,busy=false,soundOn=true,audio=null;
 function draw(){
- ctx.clearRect(0,0,700,700);
- ctx.save();ctx.translate(cx,cy);ctx.rotate(rotation);
+ ctx.clearRect(0,0,900,900);
+ ctx.save();ctx.translate(center,center);ctx.rotate(rotation);
  let cumulative=0;
- prizes.forEach((p,i)=>{
-   const start=-Math.PI/2+(cumulative/totalChance)*Math.PI*2;
-   cumulative+=chances[i];
-   const end=-Math.PI/2+(cumulative/totalChance)*Math.PI*2;
-   ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,r,start,end);ctx.closePath();
-   ctx.fillStyle=colors[i];ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=5;ctx.stroke();
-   ctx.save();ctx.rotate(start+(end-start)/2);ctx.textAlign="right";ctx.fillStyle="#fff";
-   ctx.font=p.length>13?"bold 18px Arial":"bold 25px Arial";
-   ctx.shadowColor="#0008";ctx.shadowBlur=5;
-   ctx.fillText(p, r-28, 4);ctx.restore();
+ prizes.forEach((name,i)=>{
+   const start=-Math.PI/2+(cumulative/total)*Math.PI*2;
+   cumulative+=weights[i];
+   const end=-Math.PI/2+(cumulative/total)*Math.PI*2;
+   const mid=(start+end)/2;
+   ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,radius,start,end);ctx.closePath();
+   const grad=ctx.createRadialGradient(0,0,80,0,0,radius);
+   grad.addColorStop(0,colors[i]);grad.addColorStop(1,colors[i]);
+   ctx.fillStyle=grad;ctx.fill();
+   ctx.strokeStyle="#ffffffd9";ctx.lineWidth=5;ctx.stroke();
+   ctx.save();ctx.rotate(mid);
+   ctx.textAlign="right";ctx.textBaseline="middle";ctx.fillStyle="#fff";
+   ctx.shadowColor="#000b";ctx.shadowBlur=8;
+   const fs=name.length>15?23:name.length>9?28:36;
+   ctx.font=`900 ${fs}px Arial`;
+   ctx.fillText(name,radius-38,0, name.length>15?255:300);
+   ctx.restore();
  });
- ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.strokeStyle="#f8fafc";ctx.lineWidth=13;ctx.stroke();
+ ctx.beginPath();ctx.arc(0,0,radius,0,Math.PI*2);
+ ctx.strokeStyle="#f5eaff";ctx.lineWidth=17;ctx.stroke();
+ ctx.beginPath();ctx.arc(0,0,radius-12,0,Math.PI*2);
+ ctx.strokeStyle="#ffffff55";ctx.lineWidth=3;ctx.stroke();
  ctx.restore();
 }
+function tick(){
+ if(!soundOn)return;
+ try{
+  audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+  const o=audio.createOscillator(),g=audio.createGain();
+  o.type="triangle";o.frequency.setValueAtTime(760,audio.currentTime);
+  o.frequency.exponentialRampToValueAtTime(380,audio.currentTime+.055);
+  g.gain.setValueAtTime(.045,audio.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.06);
+  o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.06);
+ }catch(e){}
+}
 draw();
-document.getElementById("spin").addEventListener("click",()=>{
- if(spinning)return;
- spinning=true;
+document.getElementById("sound").onclick=()=>{soundOn=!soundOn;document.getElementById("sound").textContent=soundOn?"🔊 Ses":"🔇 Sessiz";};
+document.getElementById("fullscreen").onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch(e){}};
+document.getElementById("spin").onclick=()=>{
+ if(busy)return;busy=true;
  const btn=document.getElementById("spin"),out=document.getElementById("result");
- btn.disabled=true;out.textContent="Çark dönüyor...";
- let roll=Math.random()*totalChance,winner=0,acc=0;
- for(let i=0;i<chances.length;i++){acc+=chances[i];if(roll<acc){winner=i;break;}}
+ btn.disabled=true;out.textContent="ÇARK DÖNÜYOR...";
+ let roll=Math.random()*total,winner=weights.findIndex((w,i)=>{roll-=w;return roll<0;});
+ const before=weights.slice(0,winner).reduce((a,b)=>a+b,0);
+ const fraction=(before+weights[winner]/2)/total;
  const current=((rotation%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
- const before=chances.slice(0,winner).reduce((a,b)=>a+b,0);
- const centerFraction=(before+chances[winner]/2)/totalChance;
- const target=-(centerFraction*Math.PI*2);
- const extra= Math.PI*2*(5+Math.floor(Math.random()*3));
+ const target=-fraction*Math.PI*2;
  let delta=(target-current)%(Math.PI*2);if(delta<0)delta+=Math.PI*2;
- const start=rotation,finish=rotation+extra+delta,duration=4800,begin=performance.now();
- function animate(now){
-   const t=Math.min(1,(now-begin)/duration),ease=1-Math.pow(1-t,4);
-   rotation=start+(finish-start)*ease;draw();
-   if(t<1){if(Math.floor(t*34)!==Math.floor(Math.max(0,t-0.012)*34))tickSound();requestAnimationFrame(animate);}
-   else{rotation=finish;draw();out.textContent="🎉 KAZANAN: "+prizes[winner]+"!";tickSound();btn.disabled=false;spinning=false;}
+ const start=rotation,finish=rotation+Math.PI*2*(6+Math.floor(Math.random()*2))+delta;
+ const duration=5200,begin=performance.now();let lastTick=-1;
+ function frame(now){
+  const t=Math.min(1,(now-begin)/duration),ease=1-Math.pow(1-t,4);
+  rotation=start+(finish-start)*ease;draw();
+  const tickNo=Math.floor(ease*55);
+  if(tickNo!==lastTick){tick();lastTick=tickNo;}
+  if(t<1)requestAnimationFrame(frame);
+  else{rotation=finish;draw();out.textContent="✦ KAZANAN: "+prizes[winner]+" ✦";tick();btn.disabled=false;busy=false;}
  }
- requestAnimationFrame(animate);
-});
+ requestAnimationFrame(frame);
+};
 </script>
 </body>
 </html>
