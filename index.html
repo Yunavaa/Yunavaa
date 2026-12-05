@@ -7,8 +7,19 @@
 <style>
 :root{--bg:#090b13;--panel:#141827;--purple:#8b5cf6;--pink:#ec4899;--text:#f7f7fb}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0%,#25204a 0,#101323 42%,var(--bg) 78%);color:var(--text);font-family:Arial,sans-serif;display:flex;justify-content:center;align-items:center;padding:22px}
-.wrap{width:min(100%,900px);text-align:center}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0%,#34205f 0,#101323 48%,var(--bg) 85%);color:var(--text);font-family:Arial,sans-serif;display:flex;justify-content:center;align-items:center;padding:18px;overflow-x:hidden}
+.wrap{width:min(100%,1500px);text-align:center}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 auto 12px;max-width:1450px}
+.live{color:#ff7bba;font-size:13px;font-weight:900;letter-spacing:2px}
+.controls{display:flex;gap:8px}
+.controls button{width:auto;margin:0;padding:10px 14px;font-size:13px;border:1px solid #ffffff2a;background:#ffffff12;box-shadow:none}
+h1{font-size:clamp(28px,4vw,52px);margin:8px 0 4px}
+.sub{margin-bottom:14px}
+.game{grid-template-columns:minmax(360px,1.25fr) minmax(300px,.75fr);gap:26px;max-width:1450px;margin:auto;min-height: min(70vh,760px)}
+.wheel-area{width:min(100%,min(68vh,650px))}
+.side{align-self:center}
+.result-pop{font-size:clamp(17px,2vw,25px)!important;min-height:64px!important}
+.note{margin-top:10px}
 .tag{display:inline-block;padding:8px 14px;border:1px solid #ffffff25;border-radius:30px;color:#c4b5fd;font-size:12px;letter-spacing:2px}
 h1{font-size:clamp(32px,7vw,54px);margin:16px 0 8px}
 .sub{color:#aab0c5;margin:0 0 26px}
@@ -26,14 +37,22 @@ button{width:100%;margin-top:20px;border:0;border-radius:14px;padding:16px;backg
 button:disabled{opacity:.6;cursor:not-allowed}
 #result{min-height:52px;margin-top:16px;padding:13px;border-radius:12px;background:#ffffff0b;text-align:center;font-weight:700;color:#f5d0fe}
 .note{color:#8991a8;font-size:12px;text-align:center;margin-top:18px}
-@media(max-width:700px){.game{grid-template-columns:1fr}.side{text-align:center}.prizes{text-align:left}.wheel-area{width:min(100%,370px)}}
+@media(max-width:700px){body{padding:10px}.topline{align-items:flex-start}.game{grid-template-columns:1fr;min-height:0}.side{text-align:center}.prizes{text-align:left}.wheel-area{width:min(100%,370px)}.controls button{padding:8px;font-size:11px}}
+@media(min-width:1000px) and (max-height:700px){.wheel-area{width:min(100%,62vh)}.game{min-height:0;padding:14px}.side{padding:16px}.prize{padding:8px}.sub{margin-bottom:8px}}
 </style>
 </head>
 <body>
 <main class="wrap">
+  <div class="topline">
+    <div class="live">● LIVE GIVEAWAY</div>
+    <div class="controls">
+      <button id="soundToggle" type="button">🔊 Ses açık</button>
+      <button id="fullScreen" type="button">⛶ Tam ekran</button>
+    </div>
+  </div>
   <div class="tag">LUCKY SPIN</div>
   <h1>ŞANS ÇARKI</h1>
-  <p class="sub">Çarkı çevir, ödülünü kazan!</p>
+  <p class="sub">Sıradaki kazanan kim olacak?</p>
   <section class="game">
     <div class="wheel-area">
       <div class="pointer"></div>
@@ -43,39 +62,62 @@ button:disabled{opacity:.6;cursor:not-allowed}
     <div class="side">
       <h2>🎁 Çark Ödülleri</h2>
       <div class="prizes">
-        <div class="prize">300M<small>Büyük ödül</small></div>
-        <div class="prize">200M<small>Ödül</small></div>
-        <div class="prize">100M<small>Ödül</small></div>
-        <div class="prize">Net Block<small>Nadir eşya · 50M üstünde</small></div>
-        <div class="prize">50M<small>Ödül</small></div>
-        <div class="prize">Gilded Spawner Head<small>25M üstünde</small></div>
-        <div class="prize">25M<small>Ödül</small></div>
-        <div class="prize">10M<small>Ödül</small></div>
-        <div class="prize">Hiçbir Şey<small>Ödül çıkmaz</small></div>
+        <div class="prize">300M<small>Şans: %1</small></div>
+        <div class="prize">200M<small>Şans: %2</small></div>
+        <div class="prize">100M<small>Şans: %3</small></div>
+        <div class="prize">Net Block<small>Nadir eşya · Şans: %2</small></div>
+        <div class="prize">50M<small>Şans: %5</small></div>
+        <div class="prize">Gilded Spawner Head<small>Şans: %4</small></div>
+        <div class="prize">25M<small>Şans: %7</small></div>
+        <div class="prize">10M<small>Şans: %11</small></div>
+        <div class="prize">Hiçbir Şey<small>Şans: %65</small></div>
       </div>
       <button id="spin">🎡 ÇARKI ÇEVİR</button>
-      <div id="result" role="status">Şansını denemeye hazır mısın?</div>
+      <div id="result" class="result-pop" role="status">🎁 Şansını denemeye hazır mısın?</div>
     </div>
   </section>
-  <p class="note">Demo çark · Ödüller rastgele seçilir. Gerçek ödül teslimatı için sunucu/bot bağlantısı gerekir.</p>
+  <p class="note">YAYIN MODU · OBS / TikTok Live Studio için tarayıcı kaynağı olarak ekleyebilirsin.</p>
 </main>
 <script>
 const prizes = ["300M","200M","100M","Net Block","50M","Gilded Spawner Head","25M","10M","Hiçbir Şey"];
+const chances = [1,2,3,2,5,4,7,11,65];
 const colors = ["#f59e0b","#8b5cf6","#06b6d4","#14b8a6","#ec4899","#6366f1","#22c55e","#eab308","#64748b"];
 const canvas=document.getElementById("wheel"),ctx=canvas.getContext("2d");
 const cx=350,cy=350,r=325,arc=Math.PI*2/prizes.length;
-let rotation=0,spinning=false;
+let rotation=0,spinning=false,soundOn=true,audioCtx=null;
+function tickSound(){
+ if(!soundOn)return;
+ try{
+   audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+   const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+   osc.type="sine";osc.frequency.setValueAtTime(720,audioCtx.currentTime);
+   osc.frequency.exponentialRampToValueAtTime(420,audioCtx.currentTime+0.045);
+   gain.gain.setValueAtTime(0.055,audioCtx.currentTime);
+   gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.05);
+   osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+0.05);
+ }catch(e){}
+}
+document.getElementById("soundToggle").addEventListener("click",()=>{
+ soundOn=!soundOn;document.getElementById("soundToggle").textContent=soundOn?"🔊 Ses açık":"🔇 Ses kapalı";
+});
+document.getElementById("fullScreen").addEventListener("click",async()=>{
+ try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen();}catch(e){}
+});
+
 function draw(){
  ctx.clearRect(0,0,700,700);
  ctx.save();ctx.translate(cx,cy);ctx.rotate(rotation);
+ let cumulative=0;
  prizes.forEach((p,i)=>{
-   const start=-Math.PI/2+i*arc,end=start+arc;
+   const start=-Math.PI/2+(cumulative/totalChance)*Math.PI*2;
+   cumulative+=chances[i];
+   const end=-Math.PI/2+(cumulative/totalChance)*Math.PI*2;
    ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,r,start,end);ctx.closePath();
    ctx.fillStyle=colors[i];ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=5;ctx.stroke();
-   ctx.save();ctx.rotate(start+arc/2);ctx.textAlign="right";ctx.fillStyle="#fff";
-   ctx.font=p.length>13?"bold 20px Arial":"bold 27px Arial";
+   ctx.save();ctx.rotate(start+(end-start)/2);ctx.textAlign="right";ctx.fillStyle="#fff";
+   ctx.font=p.length>13?"bold 18px Arial":"bold 25px Arial";
    ctx.shadowColor="#0008";ctx.shadowBlur=5;
-   ctx.fillText(p, r-28, 9);ctx.restore();
+   ctx.fillText(p, r-28, 4);ctx.restore();
  });
  ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.strokeStyle="#f8fafc";ctx.lineWidth=13;ctx.stroke();
  ctx.restore();
@@ -86,17 +128,20 @@ document.getElementById("spin").addEventListener("click",()=>{
  spinning=true;
  const btn=document.getElementById("spin"),out=document.getElementById("result");
  btn.disabled=true;out.textContent="Çark dönüyor...";
- const winner=Math.floor(Math.random()*prizes.length);
+ let roll=Math.random()*totalChance,winner=0,acc=0;
+ for(let i=0;i<chances.length;i++){acc+=chances[i];if(roll<acc){winner=i;break;}}
  const current=((rotation%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
- const target=-((winner+.5)*arc);
+ const before=chances.slice(0,winner).reduce((a,b)=>a+b,0);
+ const centerFraction=(before+chances[winner]/2)/totalChance;
+ const target=-(centerFraction*Math.PI*2);
  const extra= Math.PI*2*(5+Math.floor(Math.random()*3));
  let delta=(target-current)%(Math.PI*2);if(delta<0)delta+=Math.PI*2;
  const start=rotation,finish=rotation+extra+delta,duration=4800,begin=performance.now();
  function animate(now){
    const t=Math.min(1,(now-begin)/duration),ease=1-Math.pow(1-t,4);
    rotation=start+(finish-start)*ease;draw();
-   if(t<1)requestAnimationFrame(animate);
-   else{rotation=finish;draw();out.textContent="🎉 Kazandığın ödül: "+prizes[winner];btn.disabled=false;spinning=false;}
+   if(t<1){if(Math.floor(t*34)!==Math.floor(Math.max(0,t-0.012)*34))tickSound();requestAnimationFrame(animate);}
+   else{rotation=finish;draw();out.textContent="🎉 KAZANAN: "+prizes[winner]+"!";tickSound();btn.disabled=false;spinning=false;}
  }
  requestAnimationFrame(animate);
 });
